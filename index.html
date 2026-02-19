@@ -14,17 +14,6 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&display=swap"
     rel="stylesheet" />
   <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box
-    }
-
-    body {
-      background: #020617;
-      overflow: hidden
-    }
-
     #preloader {
       position: fixed;
       inset: 0;
@@ -44,55 +33,55 @@
     }
 
     /* Orbiting rings */
-    .loader-orbit {
+    #preloader .loader-orbit {
       position: relative;
       width: 80px;
       height: 80px;
       margin-bottom: 32px;
     }
 
-    .loader-orbit .ring {
+    #preloader .loader-orbit .ring {
       position: absolute;
       inset: 0;
       border: 2px solid transparent;
       border-radius: 50%;
     }
 
-    .loader-orbit .ring:nth-child(1) {
+    #preloader .loader-orbit .ring:nth-child(1) {
       border-top-color: #FFD700;
-      animation: spin 1.2s cubic-bezier(.68, -.55, .27, 1.55) infinite;
+      animation: preloader-spin 1.2s cubic-bezier(.68, -.55, .27, 1.55) infinite;
     }
 
-    .loader-orbit .ring:nth-child(2) {
+    #preloader .loader-orbit .ring:nth-child(2) {
       inset: 8px;
       border-right-color: #FFD700;
       opacity: .6;
-      animation: spin 1.6s cubic-bezier(.68, -.55, .27, 1.55) infinite reverse;
+      animation: preloader-spin 1.6s cubic-bezier(.68, -.55, .27, 1.55) infinite reverse;
     }
 
-    .loader-orbit .ring:nth-child(3) {
+    #preloader .loader-orbit .ring:nth-child(3) {
       inset: 16px;
       border-bottom-color: #FFD700;
       opacity: .3;
-      animation: spin 2s cubic-bezier(.68, -.55, .27, 1.55) infinite;
+      animation: preloader-spin 2s cubic-bezier(.68, -.55, .27, 1.55) infinite;
     }
 
-    .loader-orbit .core {
+    #preloader .loader-orbit .core {
       position: absolute;
       inset: 24px;
       border-radius: 50%;
       background: radial-gradient(circle, #FFD700 0%, transparent 70%);
       opacity: .4;
-      animation: pulse-core 2s ease-in-out infinite;
+      animation: preloader-pulse 2s ease-in-out infinite;
     }
 
-    @keyframes spin {
+    @keyframes preloader-spin {
       to {
         transform: rotate(360deg)
       }
     }
 
-    @keyframes pulse-core {
+    @keyframes preloader-pulse {
 
       0%,
       100% {
@@ -106,7 +95,7 @@
       }
     }
 
-    .loader-brand {
+    #preloader .loader-brand {
       font-family: 'Playfair Display', serif;
       font-size: 1.5rem;
       font-weight: 600;
@@ -115,20 +104,20 @@
       margin-bottom: 8px;
     }
 
-    .loader-brand span {
+    #preloader .loader-brand span {
       color: #FFD700
     }
 
-    .loader-status {
+    #preloader .loader-status {
       font-family: 'Inter', sans-serif;
       font-size: .75rem;
       color: rgba(255, 255, 255, .3);
       letter-spacing: .15em;
       text-transform: uppercase;
-      animation: pulse-text 2s ease-in-out infinite;
+      animation: preloader-text 2s ease-in-out infinite;
     }
 
-    @keyframes pulse-text {
+    @keyframes preloader-text {
 
       0%,
       100% {
@@ -141,7 +130,7 @@
     }
 
     /* Ambient glow */
-    .loader-glow {
+    #preloader .loader-glow {
       position: absolute;
       width: 200px;
       height: 200px;
@@ -173,8 +162,8 @@
     window.addEventListener('load', () => {
       setTimeout(() => {
         const p = document.getElementById('preloader');
-        if(p) p.classList.add('fade-out');
-        setTimeout(() => { if(p) p.remove(); }, 700);
+        if (p) p.classList.add('fade-out');
+        setTimeout(() => { if (p) p.remove(); }, 700);
       }, 800);
     });
   </script>
