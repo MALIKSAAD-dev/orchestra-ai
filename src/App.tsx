@@ -56,9 +56,25 @@ function App() {
   // ── Loading State ──
   if (!isLoaded) {
     return (
-      <div className="min-h-screen bg-[#020817] flex flex-col items-center justify-center">
-        <div className="w-12 h-12 border-4 border-blue-600/30 border-t-blue-500 rounded-full animate-spin mb-4" />
-        <div className="text-blue-500 font-medium animate-pulse">Initializing Neural Link...</div>
+      <div className="min-h-screen bg-[#020617] flex flex-col items-center justify-center relative overflow-hidden">
+        {/* Ambient glow */}
+        <div className="absolute w-[300px] h-[300px] rounded-full bg-[radial-gradient(circle,rgba(255,215,0,0.06)_0%,transparent_70%)]" />
+
+        {/* Orbital rings */}
+        <div className="relative w-20 h-20 mb-8">
+          <div className="absolute inset-0 border-2 border-transparent border-t-[#FFD700] rounded-full animate-spin" style={{ animationDuration: '1.2s' }} />
+          <div className="absolute inset-2 border-2 border-transparent border-r-[#FFD700]/60 rounded-full animate-spin" style={{ animationDuration: '1.6s', animationDirection: 'reverse' }} />
+          <div className="absolute inset-4 border-2 border-transparent border-b-[#FFD700]/30 rounded-full animate-spin" style={{ animationDuration: '2s' }} />
+          <div className="absolute inset-6 rounded-full bg-[radial-gradient(circle,#FFD700_0%,transparent_70%)] opacity-40 animate-pulse" />
+        </div>
+
+        {/* Brand */}
+        <h1 className="text-2xl font-serif text-white/90 tracking-tight mb-2">
+          Orchestra <span className="text-[#FFD700]">AI</span>
+        </h1>
+        <p className="text-[11px] uppercase tracking-[0.2em] text-white/30 animate-pulse">
+          Initializing Agents
+        </p>
       </div>
     );
   }
